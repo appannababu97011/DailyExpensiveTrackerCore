@@ -1,0 +1,41 @@
+﻿@model ExpenseTrackerCore.Models.FoodDining
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-info mb-4">📋 Food & Dining Details</h2>
+
+    <div class="card shadow-sm rounded">
+        <div class="card-body">
+            <h5 class="card-title text-primary">📝 Food & Dining Entry Information</h5>
+            <hr />
+
+            <dl class="row mb-0">
+                <dt class="col-sm-3 fw-semibold">Date</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Tdate)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Description</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Fast Food</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.FastFood)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Snacks</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Snacks)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Groceries</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Groceried)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Restaurants</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Restaurants)</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        @Html.ActionLink("✏️ Edit", "Edit", new { id = Model.FoodingId }, new { @class = "btn btn-primary shadow-sm" })
+        @Html.ActionLink("⬅️ Back to List", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+    </div>
+</div>

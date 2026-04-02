@@ -1,0 +1,49 @@
+﻿@model ExpenseTrackerCore.Models.FoodDining
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-danger mb-4">🗑️ Confirm Delete - Food & Dining</h2>
+
+    <div class="alert alert-warning shadow-sm">
+        <h5 class="mb-0">⚠️ Are you sure you want to permanently delete this record?</h5>
+    </div>
+
+    <div class="card shadow-sm rounded mb-4">
+        <div class="card-body">
+            <h5 class="card-title text-primary">📋 Food & Dining Entry Details</h5>
+            <hr />
+
+            <dl class="row mb-0">
+                <dt class="col-sm-3 fw-semibold">Date</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Tdate)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Description</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Fast Food</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.FastFood)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Snacks</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Snacks)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Groceries</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Groceried)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Restaurants</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Restaurants)</dd>
+            </dl>
+        </div>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="d-flex gap-2">
+            <input type="submit" value="🗑️ Confirm Delete" class="btn btn-danger shadow-sm" />
+            @Html.ActionLink("⬅️ Cancel / Back to List", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+        </div>
+    }
+</div>

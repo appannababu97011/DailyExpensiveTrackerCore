@@ -1,0 +1,64 @@
+﻿@model ExpenseTrackerCore.Models.IncomeReport
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    .form-select, .form-control {
+        height: 6vh;
+        font-size: 1.1rem;
+    }
+</style>
+
+<div class="container py-4">
+    <h2 class="fw-bold text-primary mb-4">📂 Monthly Wise Income Amount</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <!-- First Card -->
+        <div class="card shadow-sm rounded p-4 mb-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-4">
+                    @Html.LabelFor(d => d.Months, "Select Month:", htmlAttributes: new { @class = "form-label fw-semibold" })
+                    @Html.DropDownListFor(d => d.Months, Model.MonthsList, new { @class = "form-select" })
+                </div>
+                <div class="col-12 col-md-2">
+                    <input type="submit" value="🔎 Search" class="btn btn-primary w-100" />
+                </div>
+            </div>
+
+            @if (Model.IncomeAmount.HasValue)
+            {
+                <div class="row mt-3">
+                    <div class="col-12 col-md-4">
+                        <label class="form-label fw-semibold">Monthly Income:</label>
+                        <input type="text" readonly class="form-control fw-bold bg-light" value="@Model.IncomeAmount.Value.ToString("N2")" />
+                    </div>
+                </div>
+            }
+        </div>
+
+        if (Model.IncomeAmount.HasValue)
+        {
+            <div class="mt-4">
+                <h5>Income Category Breakdown:</h5>
+                <ul class="list-group">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Job</span>
+                        <span class="fw-bold">@ViewBag.JobIncome.ToString("N2")</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Business</span>
+                        <span class="fw-bold">@ViewBag.BusinessIncome.ToString("N2")</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Investment</span>
+                        <span class="fw-bold">@ViewBag.InvestmentIncome.ToString("N2")</span>
+                    </li>
+                </ul>
+            </div>
+        }
+    }
+    </div>

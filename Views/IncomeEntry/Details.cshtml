@@ -1,0 +1,38 @@
+﻿@model ExpenseTrackerCore.Models.IncomeEntry
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-info mb-4">📄 Income Entry Details</h2>
+
+    <div class="card shadow-sm rounded">
+        <div class="card-body">
+            <h5 class="card-title text-primary">📝 Income Entry Information</h5>
+            <hr />
+
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Date</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.TDate)</dd>
+
+                <dt class="col-sm-3">Description</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                <dt class="col-sm-3">Job</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Job)</dd>
+
+                <dt class="col-sm-3">Business</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Business)</dd>
+
+                <dt class="col-sm-3">Investment</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Investment)</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        @Html.ActionLink("✏️ Edit", "Edit", new { id = Model.Id }, new { @class = "btn btn-primary shadow-sm" })
+        @Html.ActionLink("⬅️ Back to List", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+    </div>
+</div>

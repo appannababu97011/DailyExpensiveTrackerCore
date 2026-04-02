@@ -1,0 +1,79 @@
+﻿@model ExpenseTrackerCore.Models.MonthlyExpensive
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    .form-select, .form-control {
+        height: 6vh;
+        font-size: 1.1rem;
+    }
+</style>
+
+<div class="container py-4">
+    <h2 class="fw-bold text-primary mb-4">📂 Category Wise Monthly Expense</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <!-- First Card -->
+        <div class="card shadow-sm rounded p-4 mb-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-4">
+                    @Html.LabelFor(d => d.Categories, "Select Category:", htmlAttributes: new { @class = "form-label fw-semibold" })
+                    @Html.DropDownListFor(d => d.Categories, Model.listItems, new { @class = "form-select" })
+                </div>
+                <div class="col-12 col-md-2">
+                    <input type="submit" value="🔎 Search" class="btn btn-primary w-100" />
+                </div>
+            </div>
+
+            @if (Model.MonthlySpent.HasValue)
+            {
+                <div class="row mt-3">
+                    <div class="col-12 col-md-4">
+                        @Html.LabelFor(m => m.MonthlySpent, "Monthly Spent:", htmlAttributes: new { @class = "form-label fw-semibold" })
+                        <input type="text" readonly class="form-control fw-bold bg-light" value="@Model.MonthlySpent.Value.ToString("N2")" />
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Second Card -->
+        <div class="card shadow-sm rounded p-4">
+            <div class="row g-3">
+                <div class="col-12 col-md-4">
+                    @Html.LabelFor(d => d.Categories1, "Select Category:", htmlAttributes: new { @class = "form-label fw-semibold" })
+                    @Html.DropDownListFor(d => d.Categories1, Model.listItems, new { @class = "form-select" })
+                </div>
+
+                <div class="col-12 col-md-4">
+                    @Html.LabelFor(m => m.StartDate, "Start Date:", htmlAttributes: new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.StartDate, new { @class = "form-control", @type = "date" })
+                </div>
+
+                <div class="col-12 col-md-4">
+                    @Html.LabelFor(m => m.EndDate, "End Date:", htmlAttributes: new { @class = "form-label fw-semibold" })
+                    @Html.TextBoxFor(m => m.EndDate, new { @class = "form-control", @type = "date" })
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-12 col-md-2">
+                    <input type="submit" value="🔎 Search" class="btn btn-primary w-100" />
+                </div>
+            </div>
+
+            @if (Model.TotalAmount.HasValue)
+            {
+                <div class="row mt-3">
+                    <div class="col-12 col-md-4">
+                        @Html.LabelFor(m => m.TotalAmount, "Total Amount:", htmlAttributes: new { @class = "form-label fw-semibold" })
+                        <input type="text" readonly class="form-control fw-bold bg-light" value="@Model.TotalAmount.Value.ToString("N2")" />
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

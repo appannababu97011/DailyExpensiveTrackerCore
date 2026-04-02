@@ -1,0 +1,44 @@
+﻿@model ExpenseTrackerCore.Models.TotalExpensive
+@{
+    ViewBag.Title = "TotoaExpensiveReport";
+}
+
+
+<div class="container py-4">
+    <h2 class="fw-bold text-primary mb-4">📊 Total Expense Report</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card shadow-sm rounded p-4">
+            <div class="mb-3 row">
+                @Html.LabelFor(m => m.StartDate, "Start Date:", htmlAttributes: new { @class = "col-sm-2 col-form-label fw-semibold" })
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(m => m.StartDate, new { @class = "form-control", @type = "date" })
+                </div>
+            </div>
+
+            <div class="mb-3 row">
+                @Html.LabelFor(m => m.EndDate, "End Date:", htmlAttributes: new { @class = "col-sm-2 col-form-label fw-semibold" })
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(m => m.EndDate, new { @class = "form-control", @type = "date" })
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <input type="submit" value="🔎 Search" class="btn btn-primary shadow-sm" />
+            </div>
+
+            @if (Model.TotalAmount.HasValue)
+            {
+                <div class="mb-3 row">
+                    @Html.LabelFor(m => m.TotalAmount, "Total Amount:", htmlAttributes: new { @class = "col-sm-2 col-form-label fw-semibold" })
+                    <div class="col-sm-4">
+                        <input type="text" readonly class="form-control fw-bold bg-light" value="@Model.TotalAmount.Value.ToString("N2")" />
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,42 @@
+﻿@model ExpenseTrackerCore.Models.Transportation
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-info mb-4">📋 Transportation Details</h2>
+
+    <div class="card shadow-sm rounded">
+        <div class="card-body">
+            <h5 class="card-title text-primary">📝 Transportation Entry Information</h5>
+            <hr />
+
+            <dl class="row mb-0">
+                <dt class="col-sm-3 fw-semibold">Date</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.TDate)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Description</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Fuel</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Fuel)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Parking Fees</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.ParkingFees)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Public Transport</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.PublicTransport)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Vehicle Maintenance</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.VehicleMaintenance)</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        @Html.ActionLink("✏️ Edit", "Edit", new { id = Model.TransportationId }, new { @class = "btn btn-primary shadow-sm" })
+        @Html.ActionLink("⬅️ Back to List", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+    </div>
+</div>
+

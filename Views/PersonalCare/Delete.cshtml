@@ -1,0 +1,49 @@
+﻿@model ExpenseTrackerCore.Models.PersonalCare
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-danger mb-4">🗑️ Confirm Delete - Personal Care</h2>
+
+    <div class="alert alert-warning shadow-sm">
+        <h5 class="mb-0">⚠️ Are you sure you want to permanently delete this record?</h5>
+    </div>
+
+    <div class="card shadow-sm rounded mb-4">
+        <div class="card-body">
+            <h5 class="card-title text-primary">📋 Personal Care Entry Details</h5>
+            <hr />
+
+            <dl class="row mb-0">
+                <dt class="col-sm-3 fw-semibold">Date</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.TDate)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Description</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Haircut</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Haircut)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Skincare</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Skincare)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Toiletries</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Toiletries)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Gym</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Gym)</dd>
+            </dl>
+        </div>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="d-flex gap-2">
+            <input type="submit" value="🗑️ Confirm Delete" class="btn btn-danger shadow-sm" />
+            @Html.ActionLink("⬅️ Cancel / Back to List", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+        </div>
+    }
+</div>

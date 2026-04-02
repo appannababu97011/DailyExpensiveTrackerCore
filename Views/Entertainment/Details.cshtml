@@ -1,0 +1,41 @@
+﻿@model ExpenseTrackerCore.Models.Entertainment
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-info mb-4">📋 Entertainment Details</h2>
+
+    <div class="card shadow-sm rounded">
+        <div class="card-body">
+            <h5 class="card-title text-primary">📝 Entertainment Entry Information</h5>
+            <hr />
+
+            <dl class="row mb-0">
+                <dt class="col-sm-3 fw-semibold">Date</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.TDate)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Description</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Movies</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Movies)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Subscriptions</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Subscriptions)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Books</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Books)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Gaming</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Gaming)</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        @Html.ActionLink("✏️ Edit", "Edit", new { id = Model.EntertainmentId }, new { @class = "btn btn-primary shadow-sm" })
+        @Html.ActionLink("⬅️ Back to List", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+    </div>
+</div>

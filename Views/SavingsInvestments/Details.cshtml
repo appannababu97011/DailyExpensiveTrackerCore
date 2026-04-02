@@ -1,0 +1,45 @@
+﻿@model ExpenseTrackerCore.Models.SavingsInvestments
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-info mb-4">📋 Savings & Investments Details</h2>
+
+    <div class="card shadow-sm rounded">
+        <div class="card-body">
+            <h5 class="card-title text-primary">📝 Savings & Investments Entry Information</h5>
+            <hr />
+
+            <dl class="row mb-0">
+                <dt class="col-sm-3 fw-semibold">Date</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.TDate)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Description</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Retirement Savings</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.RetirementSavings)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Emergency Fund</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.EmergencyFund)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Stocks</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Stocks)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Bonds</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Bonds)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Investments</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Investments)</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        @Html.ActionLink("✏️ Edit", "Edit", new { id = Model.SavingsInvestmentsId }, new { @class = "btn btn-primary shadow-sm" })
+        @Html.ActionLink("⬅️ Back to List", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+    </div>
+</div>
+

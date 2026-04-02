@@ -1,0 +1,63 @@
+﻿@model ExpenseTrackerCore.Models.PersonalCare
+
+@{
+    ViewBag.Title = "Edit";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-primary mb-4">✏️ Edit Personal Care Entry</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="mb-4">
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger shadow-sm" })
+        </div>
+
+        @Html.HiddenFor(model => model.PersonalCareId)
+
+        <div class="card shadow-sm rounded p-4">
+            <div class="mb-3">
+                @Html.LabelFor(model => model.TDate, "Date", htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.EditorFor(model => model.TDate, new { htmlAttributes = new { @class = "form-control", placeholder = "MM/DD/YYYY" } })
+                @Html.ValidationMessageFor(model => model.TDate, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control", placeholder = "Description (optional)" } })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.Haircut, htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.EditorFor(model => model.Haircut, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Haircut, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.Skincare, htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.EditorFor(model => model.Skincare, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Skincare, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.Toiletries, htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.EditorFor(model => model.Toiletries, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Toiletries, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.Gym, htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.EditorFor(model => model.Gym, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Gym, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="d-flex justify-content-start gap-2 mt-3">
+                <input type="submit" value="💾 Save Changes" class="btn btn-primary shadow-sm" />
+                @Html.ActionLink("⬅️ Back to List", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+            </div>
+        </div>
+    }
+</div>

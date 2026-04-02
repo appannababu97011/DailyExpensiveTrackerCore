@@ -1,0 +1,41 @@
+﻿@model ExpenseTrackerCore.Models.PersonalCare
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-info mb-4">📋 Personal Care Details</h2>
+
+    <div class="card shadow-sm rounded">
+        <div class="card-body">
+            <h5 class="card-title text-primary">📝 Personal Care Entry Information</h5>
+            <hr />
+
+            <dl class="row mb-0">
+                <dt class="col-sm-3 fw-semibold">Date</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.TDate)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Description</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Haircut</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Haircut)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Skincare</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Skincare)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Toiletries</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Toiletries)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Gym</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Gym)</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        @Html.ActionLink("✏️ Edit", "Edit", new { id = Model.PersonalCareId }, new { @class = "btn btn-primary shadow-sm" })
+        @Html.ActionLink("⬅️ Back to List", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+    </div>
+</div>

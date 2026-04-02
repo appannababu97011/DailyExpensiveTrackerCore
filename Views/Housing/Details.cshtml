@@ -1,0 +1,51 @@
+﻿@model ExpenseTrackerCore.Models.Housing
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-info mb-4">📋 Housing Details</h2>
+
+    <div class="card shadow-sm rounded">
+        <div class="card-body">
+            <h5 class="card-title text-primary">🏠 Housing Entry Information</h5>
+            <hr />
+
+            <dl class="row mb-0">
+                <dt class="col-sm-3 fw-semibold">Date</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.TDate)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Description</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Rent</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Rent)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Electricity</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Eletricity)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Water</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Water)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Internet</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Internet)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Gas</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Gas)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Property Taxes</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.PropertyTaxes)</dd>
+
+                <dt class="col-sm-3 fw-semibold">Home Repairs</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.HomeRepairs)</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        @Html.ActionLink("✏️ Edit", "Edit", new { id = Model.HousingId }, new { @class = "btn btn-primary shadow-sm" })
+        @Html.ActionLink("⬅️ Back to List", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+    </div>
+</div>
+

@@ -1,0 +1,62 @@
+﻿@model ExpenseTrackerCore.Models.Entertainment
+
+@{
+    ViewBag.Title = "Create";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold text-success mb-4">➕ Add New Entertainment Entry</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="mb-4">
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger shadow-sm" })
+        </div>
+
+        <div class="card shadow-sm rounded p-4">
+            <div class="mb-3">
+                @Html.LabelFor(model => model.TDate, "Date", htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.EditorFor(model => model.TDate, new { htmlAttributes = new { @class = "form-control", placeholder = "MM/DD/YYYY", @type = "date" } })
+                @Html.ValidationMessageFor(model => model.TDate, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control", placeholder = "Description", required = "required" } })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.Movies, htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.EditorFor(model => model.Movies, new { htmlAttributes = new { @class = "form-control", placeholder = "Movies Expense" } })
+                @Html.ValidationMessageFor(model => model.Movies, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.Subscriptions, htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.EditorFor(model => model.Subscriptions, new { htmlAttributes = new { @class = "form-control", placeholder = "Subscriptions Cost" } })
+                @Html.ValidationMessageFor(model => model.Subscriptions, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.Books, htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.EditorFor(model => model.Books, new { htmlAttributes = new { @class = "form-control", placeholder = "Books Expense" } })
+                @Html.ValidationMessageFor(model => model.Books, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(model => model.Gaming, htmlAttributes: new { @class = "form-label fw-semibold" })
+                @Html.EditorFor(model => model.Gaming, new { htmlAttributes = new { @class = "form-control", placeholder = "Gaming Expense" } })
+                @Html.ValidationMessageFor(model => model.Gaming, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="d-flex gap-2 mt-3">
+                <input type="submit" value="✅ Save" class="btn btn-success shadow-sm" />
+                @Html.ActionLink("⬅️ Back to List", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+            </div>
+        </div>
+    }
+</div>
+
